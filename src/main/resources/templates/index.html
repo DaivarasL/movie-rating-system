@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Rating System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>🎬 Movie Rating System</h1>
+
+    <form class="search-form" th:action="@{/}" method="get">
+        <input type="text" name="title" placeholder="Search by title" />
+        <input type="text" name="genre" placeholder="Filter by genre" />
+        <button type="submit">Search</button>
+        <a th:href="@{/}" class="btn-link">Reset</a>
+    </form>
+
+    <h2>Movies</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Year</th>
+            <th>Director</th>
+            <th>Avg. Rating</th>
+            <th>Reviews</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="movie : ${movies}">
+            <td><a th:href="@{/movies/{id}(id=${movie.id})}" th:text="${movie.title}">Title</a></td>
+            <td th:text="${movie.genre}">Genre</td>
+            <td th:text="${movie.releaseYear}">Year</td>
+            <td th:text="${movie.director}">Director</td>
+            <td th:text="${movie.averageScore} + ' / 5'">4.5 / 5</td>
+            <td th:text="${movie.ratingCount}">0</td>
+            <td>
+                <form th:action="@{/movies/{id}/delete(id=${movie.id})}" method="post"
+                      onsubmit="return confirm('Delete this movie?');">
+                    <button type="submit" class="btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(movies)}">
+            <td colspan="7">No movies found.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>Add a Movie</h2>
+    <form th:action="@{/movies}" th:object="${movieRequest}" method="post" class="form-grid">
+        <input type="text" th:field="*{title}" placeholder="Title" required />
+        <input type="text" th:field="*{genre}" placeholder="Genre" required />
+        <input type="number" th:field="*{releaseYear}" placeholder="Release Year" required />
+        <input type="text" th:field="*{director}" placeholder="Director" required />
+        <button type="submit">Add Movie</button>
+    </form>
+</div>
+</body>
+</html>

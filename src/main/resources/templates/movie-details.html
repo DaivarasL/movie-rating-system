@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${movie.title}">Movie Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <a th:href="@{/}" class="btn-link">&larr; Back to movies</a>
+
+    <h1 th:text="${movie.title}">Movie Title</h1>
+    <p>
+        <strong>Genre:</strong> <span th:text="${movie.genre}">Genre</span> |
+        <strong>Year:</strong> <span th:text="${movie.releaseYear}">Year</span> |
+        <strong>Director:</strong> <span th:text="${movie.director}">Director</span>
+    </p>
+    <p><strong>Average rating:</strong>
+        <span th:text="${movie.averageScore} + ' / 5 (' + ${movie.ratingCount} + ' reviews)'">4.5 / 5</span>
+    </p>
+
+    <h2>Reviews</h2>
+    <ul class="reviews">
+        <li th:each="rating : ${ratings}">
+            <strong th:text="${rating.reviewerName}">Reviewer</strong> -
+            <span th:text="${rating.score} + '/5'">5/5</span>
+            <p th:if="${rating.comment}" th:text="${rating.comment}">Comment</p>
+        </li>
+        <li th:if="${#lists.isEmpty(ratings)}">No reviews yet. Be the first to rate this movie!</li>
+    </ul>
+
+    <h2>Add a Rating</h2>
+    <form th:action="@{/movies/{id}/ratings(id=${movie.id})}" th:object="${ratingRequest}" method="post"
+          class="form-grid">
+        <input type="text" th:field="*{reviewerName}" placeholder="Your name" required />
+        <input type="number" th:field="*{score}" placeholder="Score (1-5)" min="1" max="5" required />
+        <input type="text" th:field="*{comment}" placeholder="Comment (optional)" />
+        <button type="submit">Submit Rating</button>
+    </form>
+</div>
+</body>
+</html>
